@@ -1,0 +1,41 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Boto from '../components/Boto.astro';
+---
+
+<Layout title="Pàgina no trobada">
+  <div class="error-page">
+    <span class="codi" aria-hidden="true">404</span>
+    <h1>Pàgina no trobada</h1>
+    <p>La pàgina que busques no existeix o ha estat moguda.</p>
+    <Boto text="Tornar a l'inici" href="/" />
+  </div>
+</Layout>
+
+<style>
+  .error-page {
+    text-align: center;
+    padding: 4rem 0;
+  }
+
+  .codi {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 6rem;
+    color: var(--color-border);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+  }
+</style>

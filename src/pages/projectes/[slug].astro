@@ -1,0 +1,45 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Titol from '../../components/Titol.astro';
+import Boto from '../../components/Boto.astro';
+import cv from '../../data/cv.json';
+
+export function getStaticPaths() {
+  return cv.projects.map(project => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<Layout title={project.name}>
+  <Titol titol={project.name} subtitol={project.description} />
+
+  <figure>
+    <img
+      src={project.image}
+      alt={project.image_alt}
+      width="720"
+      height="405"
+      class="project-img"
+    />
+    <figcaption>{project.image_alt}</figcaption>
+  </figure>
+
+  <p class="descripcio">{project.description}</p>
+
+  <div class="botons">
+    {project.url !== '#' && (
+      <Boto text="Visitar projecte" href={project.url} external={true} />
+    )}
+    <Boto text="← Tornar" href="/" />
+  </div>
+</Layout>
+
+<style>
+  .project-img { width: 100%; height: auto; display: block; margin-bottom: 2rem; border: 1px solid var(--color-border); }
+  .descripcio { color: var(--color-muted); margin-bottom: 2rem; font-size: 1.1rem; }
+  .botons { display: flex; gap: 1rem; flex-wrap: wrap; }
+</style>

@@ -1,43 +1,27 @@
-# Astro Starter Kit: Minimal
+# Portfoli Personal — Joaquín Mondéjar
 
-```sh
-npm create astro@latest -- --template minimal
-```
+## Origen de les imatges
+Les imatges utilitzades en aquest projecte provenen de Pexels (pexels.com),
+un banc d'imatges gratuït i lliure de drets. Les he escollit intentant que
+tinguessin relació amb el contingut de cada projecte.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Decisions per als textos alternatius (alt)
+Per a cada imatge he intentat descriure què es veu realment,
+no només posar el nom del projecte.
 
-## 🚀 Project Structure
+Per exemple, en lloc de posar alt="App del temps", he posat:
+"Interfície de l'aplicació del temps amb temperatura actual i previsió setmanal en targetes"
 
-Inside of your Astro project, you'll see the following folders and files:
+Això és útil per a persones que usen lector de pantalla,
+perquè entenen el contingut sense veure la imatge.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Canvis fets en HTML semàntic
+Quan vaig revisar el codi em vaig adonar que feia servir molts div
+on hauria d'haver etiquetes amb més significat. He canviat:
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- El header de la navegació per un `<header>` real amb `<nav>` a dins
+- Les seccions de contingut ara usen `<section>` amb aria-labelledby
+- Cada projecte i entrada de blog és un `<article>`
+- Les imatges de projecte van dins d'un `<figure>` amb `<figcaption>`
+- He afegit un skip link per poder saltar al contingut principal amb el teclat
+- Els encapçalaments segueixen l'ordre correcte: h1, després h2, després h3

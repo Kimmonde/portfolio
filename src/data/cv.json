@@ -1,0 +1,104 @@
+{
+  "name": "Joaquín Mondéjar",
+  "title": "Desenvolupador Web Frontend",
+  "profile_summary": "Desenvolupador web de 18 anys basat a Gavà, Barcelona. Apassionat per construir interfícies modernes, netes i funcionals. Em especialitzo en el desenvolupament frontend amb tecnologies actuals com Astro, React i TailwindCSS, sempre amb atenció al detall i a l'experiència d'usuari.",
+  "contact": {
+    "email": "joaquinmondejargarcia4@gmail.com",
+    "location": "Gavà, Catalunya",
+    "github": "https://github.com/joaquin"
+  },
+  "skills": [
+    "JavaScript", "TypeScript", "Astro", "React",
+    "HTML", "CSS", "TailwindCSS", "Git", "Figma", "Node.js"
+  ],
+  "experience": [
+    {
+      "position": "Desenvolupador Web Freelance",
+      "company": "Autònom",
+      "location": "Gavà, Catalunya",
+      "duration": "2024 - Present",
+      "responsibilities": [
+        "Disseny i desenvolupament de llocs web per a clients locals.",
+        "Creació de landing pages optimitzades per a conversió.",
+        "Implementació de dissenys a partir de maquetes Figma.",
+        "Manteniment i millora de webs existents."
+      ]
+    },
+    {
+      "position": "Projectes Personals",
+      "company": "Independent",
+      "location": "Gavà, Catalunya",
+      "duration": "2023 - Present",
+      "responsibilities": [
+        "Construcció de projectes web propis per aprendre tecnologies noves.",
+        "Experimentació amb frameworks moderns com Astro i React.",
+        "Publicació de projectes a GitHub i desplegament a Vercel."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "Autoformació en Desenvolupament Web",
+      "institution": "Independent / Online",
+      "year": "2023 - Present"
+    }
+  ],
+  "languages": [
+    { "language": "Espanyol", "level": "Nadiu" },
+    { "language": "Anglès", "level": "Intermedi" }
+  ],
+  "projects": [
+    {
+      "id": "landing-page-restaurant",
+      "name": "Landing Page Restaurant",
+      "description": "Pàgina web per a un restaurant local amb menú interactiu, reserva en línia i disseny responsive.",
+      "url": "#",
+      "image": "/images/restaurant.jpg",
+      "image_alt": "Captura de la pàgina principal del restaurant mostrant el menú del dia i un botó de reserva destacat"
+    },
+    {
+      "id": "app-clima",
+      "name": "App del Temps",
+      "description": "Aplicació web que mostra el temps actual i la previsió de 5 dies usant l'API d'OpenWeather.",
+      "url": "#",
+      "image": "/images/clima.jpg",
+      "image_alt": "Interfície de l'aplicació del temps amb temperatura actual, icona de sol i previsió setmanal en targetes"
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfoli Personal",
+      "description": "Aquest portfoli, construït amb Astro. Disseny minimalista amb dades en JSON i rutes dinàmiques.",
+      "url": "#",
+      "image": "/images/portfolio.jpg",
+      "image_alt": "Captura del portfoli personal de Joaquín Mondéjar amb navegació superior i secció hero amb títol i botó"
+    },
+    {
+      "id": "to-do-app",
+      "name": "To-Do App",
+      "description": "Aplicació de gestió de tasques amb React. Permet crear, editar, completar i eliminar tasques amb persistència local.",
+      "url": "#",
+      "image": "/images/todo.jpg",
+      "image_alt": "Aplicació de llista de tasques amb tres tasques visibles, dues completades i una pendent, sobre fons clar"
+    }
+  ],
+  "blog_posts": [
+    {
+      "id": "com-vaig-aprendre-a-programar",
+      "title": "Com vaig aprendre a programar sense estudiar",
+      "summary": "La meva experiència aprenent desenvolupament web de manera autodidacta, els recursos que vaig fer servir i els errors que vaig cometre.",
+      "date": "01-05-2025"
+    },
+    {
+      "id": "astro-per-a-principiants",
+      "title": "Per què Astro és perfecte per al teu primer projecte web",
+      "summary": "Una guia pràctica sobre per què Astro és una excel·lent elecció per construir webs estàtiques modernes.",
+      "date": "15-03-2025"
+    },
+    {
+      "id": "disseny-sense-ser-dissenyador",
+      "title": "Com fer un bon disseny web sense ser dissenyador",
+      "summary": "Principis bàsics de disseny que tot desenvolupador hauria de conèixer per crear interfícies netes i usables.",
+      "date": "20-02-2025"
+    }
+  ]
+}

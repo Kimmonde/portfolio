@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Titol from '../components/Titol.astro';
+import Boto from '../components/Boto.astro';
+import cv from '../data/cv.json';
+---
+
+<Layout title="Contacte">
+  <Titol titol="Contacte" subtitol="Sempre obert a noves oportunitats i col·laboracions." />
+  <p>La millor manera de contactar-me és per correu electrònic. Intento respondre en 48 hores.</p>
+  <div class="botons">
+    <Boto text={cv.contact.email} href={`mailto:${cv.contact.email}`} />
+    <Boto text="GitHub" href={cv.contact.github} external={true} />
+  </div>
+</Layout>
+
+<style>
+  p { color: var(--color-muted); margin-bottom: 2rem; }
+  .botons { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+</style>

@@ -1,17 +1,117 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Boto from '../components/Boto.astro';
+import cv from '../data/cv.json';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Inici">
+  <section class="hero" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">
+      Hola, soc <em>{cv.name}</em>.<br/>
+      {cv.title} des de Gavà.
+    </h1>
+    <p>{cv.profile_summary}</p>
+    <Boto text="Més informació" href="/informacio" />
+  </section>
+
+  <section class="seccio" aria-labelledby="projectes-heading">
+    <h2 id="projectes-heading">Projectes personals</h2>
+    <p>Una selecció dels projectes en els quals estic treballant.</p>
+    <ul class="projectes-grid" role="list">
+      {cv.projects.map(p => (
+        <li>
+          <article>
+            <a href={`/projectes/${p.id}`} class="projecte-link">
+              <img
+                src={p.image}
+                alt={p.image_alt}
+                width="400"
+                height="225"
+                loading="lazy"
+              />
+              <h3>{p.name}</h3>
+              <p>{p.description}</p>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <Boto text="Veure tots els projectes" href="/informacio" />
+  </section>
+
+  <section class="seccio" aria-labelledby="escrits-heading">
+    <h2 id="escrits-heading">Escriptura recent</h2>
+    <ul class="llista-escrits" role="list">
+      {cv.blog_posts.map(post => (
+        <li>
+          <article>
+            <a href="/escrits">
+              <span class="data">{post.date}</span>
+              <strong>{post.title}</strong>
+              <p>{post.summary}</p>
+            </a>
+          </article>
+        </li>
+      ))}
+    </ul>
+    <Boto text="Veure més escrits" href="/escrits" />
+  </section>
+</Layout>
+
+<style>
+  .hero {
+    padding-bottom: 3rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 400;
+    line-height: 1.3;
+    margin-bottom: 1.25rem;
+    letter-spacing: -0.02em;
+  }
+  h1 em { font-style: italic; }
+  .hero p { color: var(--color-muted); margin-bottom: 1.75rem; }
+  .seccio {
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--color-border);
+  }
+  h2 {
+    font-size: 1.1rem;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .seccio > p { color: var(--color-muted); margin-bottom: 1.5rem; font-size: 1rem; }
+  .projectes-grid {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .projecte-link { text-decoration: none; display: block; }
+  .projecte-link img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+  .projecte-link h3 { font-size: 1.1rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .projecte-link p { color: var(--color-muted); font-size: 0.95rem; }
+  .llista-escrits {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 2rem;
+  }
+  .llista-escrits li { border-bottom: 1px solid var(--color-border); }
+  .llista-escrits a { display: block; padding: 1.25rem 0; text-decoration: none; }
+  .data { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--color-muted); margin-bottom: 0.25rem; }
+  .llista-escrits strong { display: block; margin-bottom: 0.25rem; }
+  .llista-escrits p { color: var(--color-muted); font-size: 0.95rem; margin: 0; }
+</style>

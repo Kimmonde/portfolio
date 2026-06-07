@@ -1,0 +1,23 @@
+---
+const { text, href, external = false } = Astro.props;
+---
+
+<a href={href} class="boto" target={external ? '_blank' : null} rel={external ? 'noopener noreferrer' : null}>{text} →</a>
+
+<style>
+  .boto {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--color-text);
+    text-decoration: none;
+    border: 1px solid var(--color-text);
+    padding: 0.55rem 1.1rem;
+    transition: background 0.2s, color 0.2s;
+  }
+  .boto:hover {
+    background: var(--color-text);
+    color: var(--color-bg);
+    opacity: 1;
+  }
+</style>

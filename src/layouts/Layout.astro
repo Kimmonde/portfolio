@@ -1,0 +1,81 @@
+---
+import Navegacio from '../components/Navegacio.astro';
+import Peu from '../components/Peu.astro';
+
+interface Props {
+  title?: string;
+}
+
+const { title = 'Joaquín Mondéjar' } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="ca">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} — Joaquín Mondéjar</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style is:global>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      :root {
+        --color-bg: #f7f5f0;
+        --color-text: #1a1a18;
+        --color-muted: #7a7870;
+        --color-border: #d8d5cc;
+        --font-serif: 'EB Garamond', Georgia, serif;
+        --font-mono: 'DM Mono', monospace;
+        --max-width: 720px;
+      }
+
+      body {
+        background: var(--color-bg);
+        color: var(--color-text);
+        font-family: var(--font-serif);
+        font-size: 1.125rem;
+        line-height: 1.7;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+        max-width: var(--max-width);
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+        width: 100%;
+      }
+
+      a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+      a:hover { opacity: 0.6; }
+    </style>
+  </head>
+  <body>
+    <a href="#contingut-principal" class="skip-link">Salta al contingut principal</a>
+    <Navegacio />
+    <main id="contingut-principal">
+      <slot />
+    </main>
+    <Peu />
+  </body>
+</html>
+
+<style>
+  .skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    background: var(--color-text);
+    color: var(--color-bg);
+    padding: 0.5rem 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-decoration: none;
+    z-index: 100;
+  }
+
+  .skip-link:focus { top: 1rem; }
+</style>

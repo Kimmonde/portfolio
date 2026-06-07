@@ -1,0 +1,72 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Titol from '../components/Titol.astro';
+import Boto from '../components/Boto.astro';
+import cv from '../data/cv.json';
+---
+
+<Layout title="Informació">
+  <Titol titol="Informació" subtitol="Sobre mi, experiència i habilitats." />
+
+  <section aria-labelledby="sobre-heading">
+    <h2 id="sobre-heading">Sobre mi</h2>
+    <p>{cv.profile_summary}</p>
+  </section>
+
+  <section aria-labelledby="exp-heading">
+    <h2 id="exp-heading">Experiència</h2>
+    <ul class="llista-exp" role="list">
+      {cv.experience.map(exp => (
+        <li>
+          <article>
+            <header>
+              <strong>{exp.position}</strong>
+              <span class="empresa">{exp.company} — {exp.location}</span>
+              <span class="durada">{exp.duration}</span>
+            </header>
+            <ul class="responsabilitats">
+              {exp.responsibilities.map(r => <li>{r}</li>)}
+            </ul>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section aria-labelledby="skills-heading">
+    <h2 id="skills-heading">Habilitats</h2>
+    <ul class="skills" role="list">
+      {cv.skills.map(skill => <li>{skill}</li>)}
+    </ul>
+  </section>
+
+  <section aria-labelledby="edu-heading">
+    <h2 id="edu-heading">Formació</h2>
+    <ul class="llista-edu" role="list">
+      {cv.education.map(edu => (
+        <li>
+          <strong>{edu.degree}</strong>
+          <span>{edu.institution} · {edu.year}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <Boto text="Contacta'm" href="/contacte" />
+</Layout>
+
+<style>
+  section { margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--color-border); }
+  h2 { font-family: var(--font-mono); font-size: 0.85rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-muted); margin-bottom: 1.25rem; }
+  p { color: var(--color-muted); }
+  .llista-exp { list-style: none; display: flex; flex-direction: column; gap: 2rem; }
+  .llista-exp header { display: flex; flex-direction: column; gap: 0.15rem; margin-bottom: 0.75rem; }
+  .empresa, .durada { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
+  .responsabilitats { padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem; }
+  .responsabilitats li { color: var(--color-muted); font-size: 1rem; }
+  .skills { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skills li { font-family: var(--font-mono); font-size: 0.75rem; border: 1px solid var(--color-border); padding: 0.3rem 0.7rem; color: var(--color-muted); }
+  .llista-edu { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+  .llista-edu li { display: flex; flex-direction: column; gap: 0.2rem; }
+  .llista-edu span { font-family: var(--font-mono); font-size: 0.8rem; color: var(--color-muted); }
+</style>
